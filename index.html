@@ -208,8 +208,7 @@
 
           <div id="now-playing"></div> <!-- Spotify (: -->
 
-          <iframe max-width="200px" src="https://www.youtube.com/embed/ph4wou1pub8?autoplay=1&mute=1&loop=1&playlist=ph4wou1pub8" title="Los Mier Santa Claus le dió un beso a Mamá" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          
+          <div id="navidad"></div> <!-- videos de navidad -->
 
         </div>
 
@@ -276,10 +275,20 @@
                   break; 
               case 11: //diciembre
                 document.getElementById("cumples").innerHTML = '<br> Feliz MES de cumpleaños a mi!<br> <img src="https://i.makeagif.com/media/9-30-2016/7T2-Rc.gif" style="max-width:200px;">';
-                  break;  
+
+                switch (hoy1.getDate())
+                {
+                  case 1:
+                    document.getElementById("navidad").innerHTML = '<iframe max-width="200px" src="https://www.youtube.com/embed/ph4wou1pub8?autoplay=1&mute=1&loop=1&playlist=ph4wou1pub8" title="Los Mier Santa Claus le dió un beso a Mamá" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+                    break;
+                }
+                
+                
+                break;  
             }
           
         }
+
         
         actualizarPaga();
         setInterval(actualizarPaga, 21600000); //cada 6h
