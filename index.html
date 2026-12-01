@@ -233,6 +233,15 @@
           const mes = hoy1.getMonth(); // 0 = enero, 11 = diciembre
           let fechaNum=15;
           let Q;
+
+          const video = [
+            "",
+            "aAkMkVFwAoo",
+            "ph4wou1pub8", // día 1
+            "ID_DIA_2",
+            "ID_DIA_3",
+            // ... hasta el día 24
+          ];
           
           if (hoy1.getDate() <= 15 )     //que quicena se acerca?
           {
@@ -276,13 +285,15 @@
               case 11: //diciembre
                 document.getElementById("cumples").innerHTML = '<br> Feliz MES de cumpleaños a mi!<br> <img src="https://i.makeagif.com/media/9-30-2016/7T2-Rc.gif" style="max-width:200px;">';
 
-                switch (hoy1.getDate())
-                {
-                  case 1:
-                    document.getElementById("navidad").innerHTML = '<iframe max-width="200px" src="https://www.youtube.com/embed/ph4wou1pub8?autoplay=1&mute=1&loop=1&playlist=ph4wou1pub8" title="Los Mier Santa Claus le dió un beso a Mamá" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-                    break;
-                }
-                
+               if(hoy1.getDate() < 26)
+               {
+                document.getElementById("navidad").innerHTML =
+                  `<iframe style="max-width:100%" width="560" height="315"
+                    src="https://www.youtube.com/embed/${video}?autoplay=1&mute=1&loop=1&playlist=${video}"
+                    title="Video del día" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+               } 
                 
                 break;  
             }
